@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jannos Breboneria Villamer — Portfolio</title>
+    <style>
+        :root {
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --surface-alt: #f3f4f6;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --accent-dark: #1d4ed8;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.10);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ─── NAVIGATION ──────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+            padding: 0 2rem;
+        }
+
+        nav.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.6);
+                opacity: 0.5;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            transition: var(--transition);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        /* ─── HERO ────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-glow 8s ease-in-out infinite;
+        }
+
+        .hero-bg-glow.secondary {
+            top: auto;
+            bottom: -25%;
+            right: auto;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+            animation-delay: -4s;
+        }
+
+        @keyframes float-glow {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -40px) scale(1.08);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.94);
+            }
+            75% {
+                transform: translate(-35px, -15px) scale(1.05);
+            }
+        }
+
+        .hero-content {
+            max-width: 750px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 0.35rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero .tagline {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 8px 28px rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* ─── SECTIONS ────────────────────────────── */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* ─── ABOUT CARD ──────────────────────────── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+
+        /* ─── VALUES ──────────────────────────────── */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .value-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: transparent;
+        }
+
+        .value-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.6rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.08);
+        }
+
+        .value-card h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ─── SKILLS ──────────────────────────────── */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.3rem;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+            transition: var(--transition);
+            cursor: default;
+            letter-spacing: -0.01em;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ─── GOALS ───────────────────────────────── */
+        .goals-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goals-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .goals-card blockquote {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            padding-left: 1.5rem;
+            border-left: 4px solid var(--accent);
+            margin: 0;
+        }
+
+        /* ─── FOOTER / CONTACT ────────────────────── */
+        .contact-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .contact-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-inner h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-inner p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        /* ─── ANIMATIONS ──────────────────────────── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── RESPONSIVE ──────────────────────────── */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1rem 1.5rem;
+                gap: 0.25rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-lg);
+                border-radius: 0 0 var(--radius) var(--radius);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 5rem 1.25rem 3rem;
+            }
+            .section {
+                padding: 3rem 1.25rem;
+            }
+            .goals-card {
+                padding: 2rem 1.5rem;
+            }
+            .goals-card blockquote {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ═══════════════ NAVIGATION ═══════════════ -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="dot"></span> Jannos
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="active">About</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-bg-glow secondary"></div>
+        <div class="hero-content">
+            <span class="hero-badge">🎓 Aspiring Professional</span>
+            <h1>Hello, I'm <br><span class="highlight">Jannos Breboneria Villamer</span></h1>
+            <p class="subtitle">Dedicated Student · Lifelong Learner · Problem Solver</p>
+            <p class="tagline">
+                A hardworking student committed to growth, discipline, and making a positive impact through continuous learning and sincere effort.
+            </p>
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary">Learn More About Me ↓</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="section" id="about">
+        <span class="section-label reveal">About Me</span>
+        <h2 class="section-title reveal">Who I Am</h2>
+        <p class="section-desc reveal">
+            A glimpse into my character, work ethic, and the values that drive me every day.
+        </p>
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <h3>🙋‍♂️ Introduction</h3>
+                <p>
+                    My name is <strong>Jannos Breboneria Villamer</strong>, and I am a dedicated and hardworking student who is always willing to learn and improve. I approach my responsibilities with sincerity and do my best to complete every task given to me. I believe that discipline, respect, and perseverance are important values that help me grow both academically and personally.
+                </p>
+            </div>
+            <div class="about-card reveal">
+                <h3>🤝 Teamwork & Adaptability</h3>
+                <p>
+                    I work well with others and can easily adapt to new environments and challenges. I enjoy learning new skills, solving problems, and finding ways to improve my abilities. I am also responsible with my time and strive to balance my studies and other commitments effectively.
+                </p>
+            </div>
+            <div class="about-card reveal">
+                <h3>🌱 Growth Mindset</h3>
+                <p>
+                    As a student, I may still be gaining experience, but I am eager to learn from every opportunity that comes my way. I have a positive attitude, can follow instructions well, and am open to constructive feedback that helps me become a better version of myself.
+                </p>
+            </div>
+            <div class="about-card reveal">
+                <h3>🎯 My Mission</h3>
+                <p>
+                    My goal is to continue developing my knowledge, skills, and character so that I can contribute positively to my community and achieve success in my future career. I believe that with determination, continuous learning, and hard work, I can overcome challenges and reach the goals I set for myself.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ VALUES ═══════════════ -->
+    <section class="section" id="values">
+        <span class="section-label reveal">Core Values</span>
+        <h2 class="section-title reveal">What Guides Me</h2>
+        <p class="section-desc reveal">
+            The principles that shape my decisions, actions, and interactions with others.
+        </p>
+        <div class="values-grid">
+            <div class="value-card reveal">
+                <div class="value-icon">📐</div>
+                <h4>Discipline</h4>
+                <p>Staying focused and consistent in my efforts to achieve academic and personal goals.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-icon">🙏</div>
+                <h4>Respect</h4>
+                <p>Treating everyone with kindness and valuing diverse perspectives and backgrounds.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-icon">🏔️</div>
+                <h4>Perseverance</h4>
+                <p>Pushing through challenges and never giving up, no matter how difficult the journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ SKILLS ═══════════════ -->
+    <section class="section" id="skills">
+        <span class="section-label reveal">Skills & Strengths</span>
+        <h2 class="section-title reveal">What I Bring</h2>
+        <p class="section-desc reveal">
+            A growing set of abilities that I continuously refine through practice and dedication.
+        </p>
+        <div class="skills-wrap reveal">
+            <span class="skill-tag">🧠 Problem Solving</span>
+            <span class="skill-tag">⏰ Time Management</span>
+            <span class="skill-tag">🤝 Team Collaboration</span>
+            <span class="skill-tag">🔄 Adaptability</span>
+            <span class="skill-tag">📚 Fast Learning</span>
+            <span class="skill-tag">💬 Communication</span>
+            <span class="skill-tag">🎯 Goal-Oriented</span>
+            <span class="skill-tag">📋 Organization</span>
+            <span class="skill-tag">💡 Critical Thinking</span>
+            <span class="skill-tag">❤️ Positive Attitude</span>
+            <span class="skill-tag">👂 Active Listening</span>
+            <span class="skill-tag">🔍 Attention to Detail</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════ GOALS ═══════════════ -->
+    <section class="section" id="goals">
+        <span class="section-label reveal">Future Vision</span>
+        <h2 class="section-title reveal">Where I'm Headed</h2>
+        <p class="section-desc reveal">
+            My aspirations and the mindset I carry toward building a meaningful future.
+        </p>
+        <div class="goals-card reveal">
+            <blockquote>
+                "My goal is to continue developing my knowledge, skills, and character so that I can contribute positively to my community and achieve success in my future career. I believe that with determination, continuous learning, and hard work, I can overcome challenges and reach the goals I set for myself."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="contact-section" id="contact">
+        <div class="contact-inner reveal">
+            <span class="section-label">Get in Touch</span>
+            <h3>Let's Connect</h3>
+            <p>I'm always open to new opportunities, collaborations, and conversations. Feel free to reach out!</p>
+            <div class="social-links">
+                <a href="mailto:jannos.villamer@email.com" class="social-link" title="Email" aria-label="Email">✉️</a>
+                <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn">in</a>
+                <a href="#" class="social-link" title="GitHub" aria-label="GitHub">GH</a>
+                <a href="#" class="social-link" title="Twitter / X" aria-label="Twitter">𝕏</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer>
+        <p>&copy; 2026 Jannos Breboneria Villamer. Built with dedication and a love for learning.</p>
+    </footer>
+
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            const navbar = document.getElementById('navbar');
+
+            if (!mobileMenuBtn || !navLinks || !navbar) return;
+
+            const setMenuState = (open) => {
+                navLinks.classList.toggle('open', open);
+                mobileMenuBtn.textContent = open ? '✕' : '☰';
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            };
+
+            // Mobile menu toggle
+            mobileMenuBtn.setAttribute('type', 'button');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                setMenuState(!navLinks.classList.contains('open'));
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => setMenuState(false));
+            });
+
+            // Close mobile menu when resizing up to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 640) {
+                    setMenuState(false);
+                }
+            });
+
+            // Navbar scroll effect
+            const handleNavbarScroll = () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 20);
+            };
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navAnchors = document.querySelectorAll('.nav-links a');
+
+            const updateActiveLink = () => {
+                let currentSectionId = '';
+                const scrollPos = window.scrollY + 120;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                navAnchors.forEach(anchor => anchor.classList.remove('active'));
+
+                if (window.scrollY < 100) {
+                    const firstLink = document.querySelector('.nav-links a[href="#about"]');
+                    if (firstLink) firstLink.classList.add('active');
+                    return;
+                }
+
+                const activeAnchor = Array.from(navAnchors).find(
+                    anchor => anchor.getAttribute('href') === '#' + currentSectionId
+                );
+
+                if (activeAnchor) activeAnchor.classList.add('active');
+            };
+
+            // Reveal on scroll
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const revealThreshold = 80;
+
+                revealElements.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - revealThreshold) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            // Smooth scrolling with fixed-nav offset
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (!targetId || targetId === '#') return;
+
+                    const targetEl = document.querySelector(targetId);
+                    if (!targetEl) return;
+
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth',
+                    });
+                });
+            });
+
+            // Initial state
+            handleNavbarScroll();
+            updateActiveLink();
+            revealOnScroll();
+
+            window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+            window.addEventListener('scroll', updateActiveLink, { passive: true });
+            window.addEventListener('scroll', revealOnScroll, { passive: true });
+            window.addEventListener('resize', revealOnScroll);
+
+            console.log('Portfolio ready: Jannos Breboneria Villamer');
+            console.log('Thanks for visiting! Feel free to explore.');
+        });
+    </script>
+
+</body>
+</html>
